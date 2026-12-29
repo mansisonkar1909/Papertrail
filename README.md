@@ -1,29 +1,55 @@
 # PaperTrail order tracker
 
-## Run (Node 20+)
-    npm install   # also creates and seeds the database
-    npm test
-    npm run dev   # http://localhost:3000
+## Run
+You need Git and Node.js 20 or newer.
+
+Clone the project:
+
+```
+git clone https://github.com/mansisonkar1909/Papertrail.git
+cd Papertrail
+```
+
+Then run these three commands:
+
+```
+npm ci
+npm test
+npm run dev
+```
+
+`npm ci` installs the packages, creates the database and loads the sample data.
+
+Open http://localhost:3000 for the operations team, or http://localhost:3000/status for customers.
 
 ## Choices where things were unclear
-- Public holidays ignored. Late or at risk keeps counting while on hold.
-- "Needed by" does not change late/at risk (the brief defines these by due date); it does affect the top 10.
-- Emails are trimmed and lowercased. PT-1007 and PT-1008 may be duplicates; both kept.
-- PT-1009 has no hold reason; kept, shown as "No reason recorded". New holds require one.
-- Stage changes are dated with the fixed "today"; history uses the real time.
+- Public holidays are ignored.
+- Orders on hold can still be late or at risk.
+- "Needed by" affects the top 10, not the late/at-risk label.
+- Emails are trimmed and lowercased.
+- PT-1007 and PT-1008 may be duplicates; both are kept.
+- PT-1009 has no hold reason; new holds require one.
+- Stage dates use the fixed "today" (11 January 2027).
+- History records the real date and time.
+- The customer page hides hold reasons and staff names, and shows no expected date for late or held orders.
 
-## Part 2 (rewrite in your own words, max 200)
-Sorts open orders by the earlier of our due date and the customer's needed-by date; then orders not on hold; then those closest to delivery.
-Bad case: very late orders waiting on an authority can fill the list while we can do nothing, pushing out an order we could still save.
-I would ask: which stages can your team actually act on, and is breaking our target worse than missing the customer's date?
+## Part 2
+The top 10 sorts undelivered orders by the earlier of our due date and the customer's needed-by date. Ties go to orders not on hold, then those closest to delivery. This puts the most urgent promises first.
+
+It picks badly when late orders are waiting on an authority: they fill the list while an order we could still save is left out.
+
+Before building more I would ask: which stages can your team act on, and which is worse, missing our target or the customer's date?
 
 ## New tool: Prisma
-TODO: how you learned it, one thing that confused you.
+I learned it by reading this project's schema, seed script and update route, and by viewing the data in Prisma Studio. One thing that confused me was that the VS Code extension applied Prisma 7 rules to this Prisma 6 project and showed an error on the database URL.
 
 ## How I used AI
-Claude planned the app and wrote the first version of the code, tests and this README.
-TODO: what you checked, one thing it got wrong or you changed.
+Claude planned the app, wrote the first version of the code, tests and README, suggested later changes and drafted my video script. I checked the app by running the tests and trying the screens. One thing it got wrong: it left out a type declaration for CSS imports, which caused an editor error. I added `global.d.ts` to fix it.
 
-## Unfinished / next
-No login, so names are unverified. No rate limit on the status page. No API or database tests.
-TODO: time spent.
+## Unfinished and next
+- There is no login. Operations pages need one to keep customers out.
+- There is no rate limit on the customer page.
+- There are no API or database tests; I would add these after login.
+- The first version was committed in one go.
+
+Time spent: about [number] hours.
