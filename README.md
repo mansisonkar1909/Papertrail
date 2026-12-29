@@ -59,4 +59,4 @@ One thing it got wrong: it left out a type declaration for CSS imports, which ca
 - There are no API or database tests; I would add these after login.
 - The first version was committed in one go.
 
-Time spent: about [number] hours.
+Time spent: about 4 hours.
