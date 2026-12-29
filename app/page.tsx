@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <tbody>{rows.map((o) => (
           <tr key={o.reference}>
             <td><Link href={`/orders/${o.reference}`}>{o.reference}</Link></td><td>{o.customerName}</td>
-            <td>{o.stage}</td><td>{dueDate(o)}</td><td>{o.neededBy ?? "-"}</td>
+            <td>{o.stage.replaceAll("_", " ")}</td><td>{dueDate(o)}</td><td>{o.neededBy ?? "-"}</td>
             <td className={flag(o)}>{flag(o).replace("_", " ")}</td>
           </tr>))}
         </tbody>
