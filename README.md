@@ -44,7 +44,14 @@ Before building more I would ask: which stages can your team act on, and which i
 I learned it by reading this project's schema, seed script and update route, and by viewing the data in Prisma Studio. One thing that confused me was that the VS Code extension applied Prisma 7 rules to this Prisma 6 project and showed an error on the database URL.
 
 ## How I used AI
-Claude planned the app, wrote the first version of the code, tests and README, suggested later changes and drafted my video script. I checked the app by running the tests and trying the screens. One thing it got wrong: it left out a type declaration for CSS imports, which caused an editor error. I added `global.d.ts` to fix it.
+Claude planned the app, wrote the first version of the code, tests and README, suggested later changes. 
+My part:
+- I installed and ran the project, and fixed setup problems with Claude's help.
+- I checked the order moves, history, customer page and top 10 in the app.
+- I applied the later changes: readable stage names, a clearer on-hold message and a top 10 test.
+- I went through the code to understand how the rules and updates work.
+
+One thing it got wrong: it left out a type declaration for CSS imports, which caused an editor error. I added `global.d.ts` to fix it.
 
 ## Unfinished and next
 - There is no login. Operations pages need one to keep customers out.
