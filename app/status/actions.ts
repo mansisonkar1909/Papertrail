@@ -8,7 +8,7 @@ const WORDS: Record<string, string> = {
   SUBMITTED: "Your application has been submitted.",
   ISSUED: "Your document has been issued and will be delivered next.",
   DELIVERED: "Your document has been delivered.",
-  ON_HOLD: "Your order is paused. Please contact our support team.",
+    ON_HOLD: "Your order is paused. Please contact our support team with your order reference.",
 };
 
 export async function lookUp(_: string, form: FormData) {
