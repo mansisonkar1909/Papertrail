@@ -22,3 +22,11 @@ test("delivered orders and held orders cannot advance", () => {
   expect(() => nextState({ stage: "DELIVERED", heldFrom: null }, "hold", "x")).toThrow();
   expect(() => nextState({ stage: "ON_HOLD", heldFrom: "ISSUED" }, "advance")).toThrow();
 });
+test("top 10 skips delivered and puts earlier deadline first", () => {
+  const list = [
+    { ...o, reference: "B" },
+    { ...o, reference: "A", receivedOn: "2027-01-04" },
+    { ...o, reference: "C", stage: "DELIVERED" },
+  ];
+  expect(topTen(list).map((x) => x.reference)).toEqual(["A", "B"]);
+});
