@@ -1,0 +1,4 @@
+{"name":"papertrail","private":true,
+"scripts":{"postinstall":"prisma db push && tsx prisma/seed.ts","dev":"next dev","test":"vitest run"},
+"dependencies":{"next":"^15","react":"^19","react-dom":"^19","@prisma/client":"^6"},
+"devDependencies":{"prisma":"^6","tsx":"^4","typescript":"^5","vitest":"^3","@types/node":"^22","@types/react":"^19"}}
